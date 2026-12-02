@@ -1,0 +1,25 @@
+{
+  "name": "classhub",
+  "version": "1.0.0",
+  "private": true,
+  "description": "ClassHub — AI education platform with ChunmadimAI",
+  "workspaces": [
+    "client",
+    "server"
+  ],
+  "scripts": {
+    "dev": "concurrently -k -n server,client -c blue,magenta \"npm run dev --workspace server\" \"npm run dev --workspace client\"",
+    "dev:server": "npm run dev --workspace server",
+    "dev:client": "npm run dev --workspace client",
+    "build": "npm run build --workspace client",
+    "test": "npm run test --workspace server && npm run test:run --workspace client",
+    "test:server": "npm run test --workspace server",
+    "test:client": "npm run test:run --workspace client"
+  },
+  "devDependencies": {
+    "concurrently": "^9.1.2"
+  },
+  "engines": {
+    "node": ">=18"
+  }
+}
