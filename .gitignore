@@ -1,0 +1,10 @@
+node_modules/
+server/.data/
+dist/
+.env
+server/.env
+client/.env
+*.log
+coverage/
+test-results/
+playwright-report/

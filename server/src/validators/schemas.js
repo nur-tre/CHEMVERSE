@@ -1,158 +1,66 @@
 import { z } from 'zod';
 
-const email = z.string().email('Please provide a valid email address').max(150);
-const password = z
-  .string()
-  .min(8, 'Password must be at least 8 characters')
-  .max(100)
-  .regex(/[A-Za-z]/, 'Password must contain a letter')
-  .regex(/[0-9]/, 'Password must contain a number');
-const code = z.string().regex(/^\d{6}$/, 'Code must be 6 digits');
+const email = z.string().email().max(150).transform((v) => v.trim().toLowerCase());
+const phone = z.string().regex(/^\+?[0-9]{9,15}$/, 'Enter a valid phone number').transform((v) => v.replace(/[^\d+]/g, ''));
+const password = z.string().min(8).max(100).regex(/[A-Za-z]/).regex(/[0-9]/);
+const code = z.string().regex(/^\d{6}$/);
 
-export const registerSchema = z.object({
-  fullName: z.string().trim().min(2, 'Name must be at least 2 characters').max(100),
-  email,
-  password,
-  language: z.string().max(10).optional().default('en'),
+export const registerEmailSchema = z.object({ fullName: z.string().trim().min(2).max(100), email, password });
+export const registerPhoneSchema = z.object({ fullName: z.string().trim().min(2).max(100), phone, password });
+export const loginSchema = z.object({ identifier: z.string().trim().min(3), password: z.string().min(1) });
+export const googleSchema = z.object({ credential: z.string().min(10) });
+export const verifyCodeSchema = z.object({ identifier: z.string().trim().min(3), code, channel: z.enum(['email', 'phone']).default('email') });
+export const requestCodeSchema = z.object({ identifier: z.string().trim().min(3), channel: z.enum(['email', 'phone']).default('email') });
+export const forgotSchema = z.object({ identifier: z.string().trim().min(3) });
+export const resetSchema = z.object({ identifier: z.string().trim().min(3), code, newPassword: password });
+export const refreshSchema = z.object({ refreshToken: z.string().min(10) });
+export const profileSchema = z.object({ fullName: z.string().trim().min(2).max(100).optional(), language: z.string().max(10).optional(), theme: z.enum(['light', 'dark']).optional() });
+
+export const courseSchema = z.object({
+  title: z.string().trim().min(2).max(150),
+  slug: z.string().trim().min(2).max(150).regex(/^[a-z0-9-]+$/),
+  category: z.string().trim().min(2).max(80),
+  description: z.string().max(2000).optional().default(''),
+  level: z.enum(['beginner', 'intermediate', 'advanced']).default('beginner'),
+  duration: z.string().max(60).optional().default('Self-paced'),
+  color: z.string().max(30).optional().default('emerald'),
+  icon: z.string().max(40).optional().default('Atom'),
+  featured: z.boolean().optional().default(false),
+  published: z.boolean().optional().default(true),
+  order: z.number().int().optional().default(0),
+});
+export const courseUpdateSchema = courseSchema.partial();
+
+export const topicSchema = z.object({
+  title: z.string().trim().min(2).max(150),
+  slug: z.string().trim().min(2).max(150).regex(/^[a-z0-9-]+$/),
+  order: z.number().int().optional().default(0),
+  summary: z.string().max(500).optional().default(''),
+  simpleExplanation: z.string().min(10),
+  detailedExplanation: z.string().optional().default(''),
+  realLifeExamples: z.array(z.string()).optional().default([]),
+  formulas: z.array(z.string()).optional().default([]),
+  modelType: z.enum(['atom', 'molecule', 'none']).optional().default('none'),
+  modelData: z.record(z.unknown()).optional().default({}),
+  demonstration: z.string().optional().default(''),
 });
 
-export const loginSchema = z.object({ email, password: z.string().min(1, 'Password is required') });
-
-export const verifyEmailSchema = z.object({ email, code });
-export const resendCodeSchema = z.object({ email });
-export const forgotPasswordSchema = z.object({ email });
-export const resetPasswordSchema = z.object({ email, code, newPassword: password });
-
-export const chatSchema = z.object({
-  message: z.string().trim().min(1, 'Message cannot be empty').max(8000),
-  conversationId: z.string().regex(/^[a-f\d]{24}$/i).optional().nullable(),
-  language: z.string().max(10).optional().default('en'),
-  context: z.enum(['chat', 'grammar', 'writing', 'pronunciation', 'speaking', 'general']).optional().default('chat'),
+export const questionSchema = z.object({
+  type: z.enum(['mcq', 'truefalse']).default('mcq'),
+  question: z.string().min(3),
+  options: z.array(z.string()).default([]),
+  correctIndex: z.number().int().min(0).default(0),
+  explanation: z.string().optional().default(''),
+  points: z.number().int().min(1).optional().default(10),
 });
-
-export const messageIdSchema = z.object({ id: z.string().regex(/^[a-f\d]{24}$/i) });
-
 export const quizSchema = z.object({
-  topic: z.string().trim().min(2).max(150),
-  subject: z.string().trim().max(80).optional().default('General'),
-  difficulty: z.enum(['easy', 'medium', 'hard']).default('medium'),
-  count: z.number().int().min(2).max(20).default(5),
-  language: z.string().max(10).default('en'),
+  title: z.string().min(2),
+  course: z.string().regex(/^[a-f\d]{24}$/i).optional().nullable(),
+  topic: z.string().regex(/^[a-f\d]{24}$/i).optional().nullable(),
+  difficulty: z.enum(['easy', 'medium', 'hard']).default('easy'),
+  timeLimit: z.number().int().min(30).max(3600).optional().default(120),
 });
-
-export const quizSubmitSchema = z.object({
-  answers: z.record(z.union([z.number().int(), z.string()])),
-  durationSeconds: z.number().int().min(0).optional().default(0),
-});
-
-export const noteSchema = z.object({
-  title: z.string().trim().min(1).max(200),
-  content: z.string().max(20000).optional().default(''),
-  subject: z.string().max(80).optional().default('General'),
-  color: z.string().max(30).optional().default('violet'),
-  tags: z.array(z.string().max(40)).max(20).optional().default([]),
-  pinned: z.boolean().optional().default(false),
-});
-
-export const noteUpdateSchema = noteSchema.partial();
-
-export const homeworkUpdateSchema = z.object({
-  title: z.string().trim().min(1).max(200).optional(),
-  status: z.enum(['pending', 'solved', 'unreadable']).optional(),
-});
-
-export const plannerSchema = z.object({
-  title: z.string().trim().min(2).max(200),
-  description: z.string().max(2000).optional().default(''),
-  subject: z.string().max(80).optional().default('General'),
-  startDate: z.string().optional(),
-  endDate: z.string().optional().nullable(),
-  tasks: z
-    .array(
-      z.object({
-        title: z.string().trim().min(1).max(200),
-        subject: z.string().max(80).optional(),
-        date: z.string().optional(),
-        durationMinutes: z.number().int().min(5).max(600).optional(),
-      })
-    )
-    .max(100)
-    .optional()
-    .default([]),
-});
-
-export const plannerGenerateSchema = z.object({
-  subjects: z.array(z.string().min(1).max(80)).min(1).max(10),
-  hoursPerWeek: z.number().min(1).max(80).default(10),
-  goals: z.string().max(1000).optional().default(''),
-  language: z.string().max(10).default('en'),
-});
-
-export const academyCheckSchema = z.object({
-  text: z.string().trim().min(1).max(5000),
-  language: z.string().max(30).default('English'),
-  type: z.enum(['grammar', 'writing', 'pronunciation', 'vocabulary']).default('grammar'),
-});
-
-export const speakingSchema = z.object({
-  language: z.string().max(30).default('English'),
-  topic: z.string().trim().min(1).max(150),
-  text: z.string().trim().min(1).max(5000),
-  durationSeconds: z.number().int().min(0).optional().default(0),
-});
-
-export const lessonGenerateSchema = z.object({
-  language: z.string().max(30).default('English'),
-  level: z.enum(['A1', 'A2', 'B1', 'B2', 'C1', 'C2']).default('A1'),
-  topic: z.string().trim().min(2).max(150),
-});
-
-export const vocabularySchema = z.object({
-  language: z.string().max(30).default('English'),
-  word: z.string().trim().min(1).max(150),
-  translation: z.string().trim().min(1).max(300),
-  example: z.string().max(500).optional().default(''),
-});
-
-export const progressSchema = z.object({
-  language: z.string().max(30).default('English'),
-  level: z.enum(['A1', 'A2', 'B1', 'B2', 'C1', 'C2']).optional(),
-});
-
-export const resourceSchema = z.object({
-  title: z.string().trim().min(2).max(200),
-  description: z.string().max(2000).optional().default(''),
-  subject: z.string().max(80).default('General'),
-  type: z.enum(['article', 'video', 'book', 'pdf', 'link']).default('link'),
-  url: z.string().max(1000).optional().default(''),
-  level: z.string().max(20).default('all'),
-  language: z.string().max(10).default('en'),
-});
-
-export const subjectSchema = z.object({
-  name: z.string().trim().min(2).max(80),
-  description: z.string().max(500).optional().default(''),
-  icon: z.string().max(50).default('BookOpen'),
-  color: z.string().max(30).default('violet'),
-});
-
-export const adminStatusSchema = z.object({ status: z.enum(['active', 'suspended']) });
-
-export const profileUpdateSchema = z.object({
-  fullName: z.string().trim().min(2).max(100).optional(),
-  language: z.string().max(10).optional(),
-  theme: z.enum(['light', 'dark']).optional(),
-});
-
-export const changePasswordSchema = z.object({
-  currentPassword: z.string().min(1),
-  newPassword: password,
-});
-
-export const voiceSchema = z.object({
-  text: z.string().trim().min(1).max(5000),
-  language: z.string().max(20).default('English'),
-  mode: z.enum(['assistant', 'translate', 'explain']).default('assistant'),
-});
-
+export const submitSchema = z.object({ answers: z.record(z.number().int()), durationSeconds: z.number().int().optional().default(0) });
+export const chatSchema = z.object({ message: z.string().trim().min(1).max(5000), conversationId: z.string().optional().nullable(), level: z.string().max(20).optional().default('beginner'), language: z.enum(['en', 'uz', 'ru']).optional().default('en') });
+export const generateQuizSchema = z.object({ topic: z.string().min(2).max(150), difficulty: z.enum(['easy', 'medium', 'hard']).default('easy'), count: z.number().int().min(3).max(15).default(5), level: z.string().max(20).optional().default('beginner'), language: z.enum(['en', 'uz', 'ru']).optional().default('en') });
 export const idParam = z.object({ id: z.string().regex(/^[a-f\d]{24}$/i) });

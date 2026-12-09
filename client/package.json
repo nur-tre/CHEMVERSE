@@ -8,17 +8,19 @@
     "build": "vite build",
     "preview": "vite preview --host 0.0.0.0",
     "test": "vitest run",
-    "test:run": "vitest run",
     "test:e2e": "playwright test"
   },
   "dependencies": {
+    "@react-three/drei": "^9.114.0",
+    "@react-three/fiber": "^8.17.10",
     "axios": "^1.7.9",
     "framer-motion": "^11.15.0",
+    "gsap": "^3.12.5",
     "lucide-react": "^0.468.0",
     "react": "^18.3.1",
     "react-dom": "^18.3.1",
     "react-router-dom": "^6.28.1",
-    "recharts": "^2.15.0"
+    "three": "^0.169.0"
   },
   "devDependencies": {
     "@playwright/test": "^1.49.1",

@@ -1,0 +1,12 @@
+{
+  "name": "CHEMVERSE — Chemistry, Reimagined",
+  "short_name": "CHEMVERSE",
+  "description": "AI-powered interactive chemistry education with 3D lab and tutor.",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#FBF8F1",
+  "theme_color": "#064E3B",
+  "icons": [
+    { "src": "/icon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any maskable" }
+  ]
+}

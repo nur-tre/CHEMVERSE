@@ -4,9 +4,6 @@ export class AppError extends Error {
     this.statusCode = statusCode;
     this.details = details;
     this.isOperational = true;
-    Error.captureStackTrace?.(this, AppError);
   }
 }
-
-export const asyncHandler = (fn) => (req, res, next) =>
-  Promise.resolve(fn(req, res, next)).catch(next);
+export const asyncHandler = (fn) => (req, res, next) => Promise.resolve(fn(req, res, next)).catch(next);

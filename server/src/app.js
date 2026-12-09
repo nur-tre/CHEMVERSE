@@ -4,38 +4,23 @@ import cors from 'cors';
 import compression from 'compression';
 import cookieParser from 'cookie-parser';
 import rateLimit from 'express-rate-limit';
-import { env, isDev } from './config/env.js';
+import { env } from './config/env.js';
 import routes from './routes/index.js';
 import { notFound, errorHandler } from './middleware/error.js';
 
 const app = express();
-
 app.set('trust proxy', 1);
 app.disable('x-powered-by');
-app.use(helmet({ crossOriginResourcePolicy: { policy: 'cross-origin' } }));
-app.use(
-  cors({
-    origin: isDev ? true : env.clientUrl.split(',').map((u) => u.trim()),
-    credentials: true,
-  })
-);
+// HSTS/CSP headers break plain-HTTP local development (Chrome upgrades or
+// blocks same-origin API calls). Keep helmet on in production only.
+app.use(helmet(env.nodeEnv === 'production' ? { crossOriginResourcePolicy: { policy: 'cross-origin' } } : { contentSecurityPolicy: false, hsts: false, crossOriginResourcePolicy: false }));
+app.use(cors({ origin: env.nodeEnv === 'production' ? env.clientUrl.split(',') : true, credentials: true }));
 app.use(compression());
 app.use(express.json({ limit: '2mb' }));
-app.use(express.urlencoded({ extended: true, limit: '2mb' }));
 app.use(cookieParser());
-
-const authLimiter = rateLimit({
-  windowMs: 15 * 60 * 1000,
-  max: isDev ? 500 : 40,
-  standardHeaders: true,
-  legacyHeaders: false,
-  message: { success: false, message: 'Too many attempts. Please try again later.' },
-});
-app.use('/api/auth', authLimiter);
-
-app.get('/health', (_req, res) => res.json({ success: true, service: 'ClassHub API', status: 'ok' }));
+app.use('/api/auth', rateLimit({ windowMs: 15 * 60000, max: env.nodeEnv === 'production' ? 50 : 2000, standardHeaders: true, legacyHeaders: false }));
+app.get('/health', (_req, res) => res.json({ success: true, service: 'CHEMVERSE API', status: 'ok' }));
 app.use('/api', routes);
 app.use(notFound);
 app.use(errorHandler);
-
 export default app;
