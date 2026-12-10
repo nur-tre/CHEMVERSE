@@ -118,7 +118,7 @@ export const extraUz = {
   'Zinc dissolves into zinc chloride': 'Rux xloridga eriydi', 'Test the gas with a lit splint': 'Gazni yonayotgan chiziqcha bilan sinang',
   '3D model': '3D model', 'Lesson': 'Dars', 'Open lesson →': 'Darsni ochish →', 'Take a quiz': 'Test topshirish',
   '+25 XP earned and saved!': '+25 XP olindi va saqlandi!', '+25 XP earned!': '+25 XP olindi!',
-  'ChemTutor is thinking…': 'ChemTutor oʻylayapti…',
+  'ChemTutor is thinking…': 'ChemTutor oʻylayapti…', 'Continue with Google': 'Google bilan davom etish',
 };
 
 export const extraRu = {
@@ -240,5 +240,5 @@ export const extraRu = {
   'Zinc dissolves into zinc chloride': 'Цинк растворяется, образуя хлорид цинка', 'Test the gas with a lit splint': 'Проверьте газ горящей лучиной',
   '3D model': '3D-модель', 'Lesson': 'Урок', 'Open lesson →': 'Открыть урок →', 'Take a quiz': 'Пройти тест',
   '+25 XP earned and saved!': '+25 XP получено и сохранено!', '+25 XP earned!': '+25 XP получено!',
-  'ChemTutor is thinking…': 'ChemTutor думает…',
+  'ChemTutor is thinking…': 'ChemTutor думает…', 'Continue with Google': 'Продолжить с Google',
 };
