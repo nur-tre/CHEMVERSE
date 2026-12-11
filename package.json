@@ -20,5 +20,5 @@
     "@esbuild/linux-x64": "0.25.12"
   },
   "dependencies": { "serverless-http": "^3.2.0" },
-  "engines": { "node": ">=18" }
+  "engines": { "node": "20.x" }
 }
