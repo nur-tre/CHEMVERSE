@@ -8,3 +8,5 @@ client/.env
 coverage/
 test-results/
 playwright-report/
+
+.vercel
