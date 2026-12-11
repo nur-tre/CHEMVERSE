@@ -15,5 +15,9 @@
     "test:e2e": "npm run test:e2e --workspace client"
   },
   "devDependencies": { "concurrently": "^9.1.2" },
+  "optionalDependencies": {
+    "@rollup/rollup-linux-x64-gnu": "4.69.3",
+    "@esbuild/linux-x64": "0.25.12"
+  },
   "engines": { "node": ">=18" }
 }
