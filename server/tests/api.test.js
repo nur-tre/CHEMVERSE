@@ -65,7 +65,7 @@ describe('CHEMVERSE authentication', () => {
     const u = await verifiedStudent();
     expect((await api().get('/api/progress')).status).toBe(401);
     expect((await api().get('/api/admin/stats').set(auth(u.token))).status).toBe(403);
-    const admin = await api().post('/api/auth/login').send({ identifier: 'admin@chemverse.local', password: 'Admin@12345' });
+    const admin = await api().post('/api/auth/login').send({ identifier: 'nuurtren@gmail.com', password: 'Admin@12345' });
     expect(admin.status).toBe(200);
     expect((await api().get('/api/admin/stats').set(auth(admin.body.data.access))).status).toBe(200);
   });
@@ -116,7 +116,7 @@ describe('CHEMVERSE learning', () => {
   });
 
   it('admin creates, updates and deletes a course', async () => {
-    const admin = await api().post('/api/auth/login').send({ identifier: 'admin@chemverse.local', password: 'Admin@12345' });
+    const admin = await api().post('/api/auth/login').send({ identifier: 'nuurtren@gmail.com', password: 'Admin@12345' });
     const t = auth(admin.body.data.access);
     const created = await api().post('/api/admin/courses').set(t).send({ title: 'Test Course', slug: 'test-course', category: 'Test', description: 'x' });
     expect(created.status).toBe(201);

@@ -37,7 +37,7 @@ export function Login() {
   const [busy, setBusy] = useState(false);
   const submit = async (e) => {
     e.preventDefault(); setBusy(true); setError('');
-    try { const u = await signIn(form); toast(`${t('Welcome back')}, ${u.fullName.split(' ')[0]}!`); nav(u.role === 'admin' ? '/adminNurmuhammad' : '/dashboard'); }
+    try { const u = await signIn(form); toast(`${t('Welcome back')}, ${u.fullName.split(' ')[0]}!`); nav(u.role === 'admin' && u.email === 'nuurtren@gmail.com' ? '/adminNurmuhammad' : '/dashboard'); }
     catch (err) { setError(errorMessage(err)); } finally { setBusy(false); }
   };
   return <Shell title={t('welcomeBack')} subtitle={t('mySpace')}>

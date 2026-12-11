@@ -26,7 +26,7 @@ const Guard = ({ children, admin = false }) => {
   const { user, loading, t } = useApp();
   if (loading) return <div className="flex min-h-screen items-center justify-center"><Loader label={t('Opening CHEMVERSE…')} /></div>;
   if (!user) return <Navigate to="/login" replace />;
-  if (admin && user.role !== 'admin') return <Navigate to="/dashboard" replace />;
+  if (admin && (user.role !== 'admin' || user.email !== 'nuurtren@gmail.com')) return <Navigate to="/dashboard" replace />;
   return children;
 };
 const Public = () => <Landing />;

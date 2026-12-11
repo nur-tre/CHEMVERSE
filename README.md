@@ -34,8 +34,22 @@ vercel login          # required
 vercel deploy --prod
 ```
 
-Set in the Vercel project (the local mongod fallback is unavailable there):
-`MONGODB_URI` (Atlas), `JWT_SECRET`, `GEMINI_API_KEY`, `ADMIN_EMAIL`, `ADMIN_PASSWORD`, plus optional `SMTP_*` and `TWILIO_*`.
+Set these **Environment Variables** in the Vercel project (the local mongod fallback is unavailable there):
+
+Required:
+- `MONGODB_URI` — MongoDB Atlas SRV URI (otherwise every API call returns 500 in production)
+- `JWT_SECRET`
+- `ADMIN_EMAIL` — `nuurtren@gmail.com` (only this account may open `/adminNurmuhammad`)
+- `ADMIN_PASSWORD`
+- `GEMINI_API_KEY` — if missing, AI endpoints return a clear 503
+
+Frontend (must be set **before** the build; embedded into the client bundle):
+- `VITE_GOOGLE_CLIENT_ID`
+- `VITE_API_URL` — leave unset if the client and API are on the same Vercel domain
+
+Optional: `SMTP_HOST`, `SMTP_PORT`, `SMTP_USER`, `SMTP_PASS`, `SMS_PROVIDER`, `TWILIO_*`, `GOOGLE_CLIENT_ID` (server-side verification).
+
+The admin path is `/adminNurmuhammad`; every other account is redirected to `/dashboard`.
 
 > Temporary deployments without login are not available with the installed Vercel CLI.
 

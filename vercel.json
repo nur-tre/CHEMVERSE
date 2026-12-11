@@ -1,12 +1,9 @@
 {
-  "version": 2,
-  "builds": [
-    { "src": "client/package.json", "use": "@vercel/static-build", "config": { "distDir": "dist" } },
-    { "src": "api/index.mjs", "use": "@vercel/node" }
-  ],
-  "routes": [
-    { "src": "/api/(.*)", "dest": "api/index.mjs" },
-    { "src": "/(.*)", "dest": "client/dist/$1" }
-  ],
-  "github": { "silent": true }
+  "buildCommand": "npm run build --workspace client",
+  "installCommand": "npm install",
+  "outputDirectory": "client/dist",
+  "rewrites": [
+    { "source": "/api/(.*)", "destination": "/api/index" },
+    { "source": "/(.*)", "destination": "/index.html" }
+  ]
 }

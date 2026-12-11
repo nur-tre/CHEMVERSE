@@ -39,7 +39,7 @@ export default function AppShell() {
           <Icon size={18} /> {t(label)}
         </>}
       </NavLink>)}
-      {user?.role === 'admin' && <NavLink to="/adminNurmuhammad" className="mt-4 flex items-center gap-3 rounded-2xl border border-gold/30 px-3 py-3 text-sm font-semibold text-gold"><LayoutDashboard size={18} /> {t('Admin panel')}</NavLink>}
+      {user?.role === 'admin' && user?.email === 'nuurtren@gmail.com' && <NavLink to="/adminNurmuhammad" className="mt-4 flex items-center gap-3 rounded-2xl border border-gold/30 px-3 py-3 text-sm font-semibold text-gold"><LayoutDashboard size={18} /> {t('Admin panel')}</NavLink>}
     </nav>
     <div className="border-t border-white/10 p-4 text-[10px] uppercase tracking-widest text-white/40">✦ CHEMVERSE ✦</div>
   </div>;

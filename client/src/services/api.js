@@ -1,6 +1,8 @@
 import axios from 'axios';
 
-const api = axios.create({ baseURL: import.meta.env.VITE_API_URL || '/api', timeout: 90000, withCredentials: true });
+// The XHR adapter intermittently hangs against the Vite dev proxy on Windows;
+// the native fetch adapter is reliable for both dev and production.
+const api = axios.create({ baseURL: import.meta.env.VITE_API_URL || '/api', timeout: 90000, withCredentials: true, adapter: 'fetch' });
 api.interceptors.request.use((c) => {
   const t = localStorage.getItem('cv_access');
   if (t) c.headers.Authorization = `Bearer ${t}`;

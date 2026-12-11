@@ -1,6 +1,7 @@
 import { verifyToken } from '../utils/tokens.js';
 import { User } from '../models/index.js';
 import { AppError, asyncHandler } from '../utils/AppError.js';
+import { env } from '../config/env.js';
 
 const getToken = (req) => req.headers.authorization?.startsWith('Bearer')
   ? req.headers.authorization.split(' ')[1]
@@ -24,7 +25,7 @@ export const protect = asyncHandler(async (req, _res, next) => {
 });
 
 export const requireAdmin = (req, _res, next) => {
-  if (req.user?.role !== 'admin') return next(new AppError('Administrator access required.', 403));
+  if (req.user?.role !== 'admin' || req.user?.email !== env.adminEmail) return next(new AppError('Administrator access required.', 403));
   next();
 };
 

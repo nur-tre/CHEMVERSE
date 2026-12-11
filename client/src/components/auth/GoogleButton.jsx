@@ -32,7 +32,7 @@ export default function GoogleButton() {
           localStorage.setItem('cv_refresh', d.refresh);
           setUser(d.user);
           toast(t('Signed in with Google.'));
-          nav(d.user.role === 'admin' ? '/adminNurmuhammad' : '/dashboard');
+          nav(d.user.role === 'admin' && d.user.email === 'nuurtren@gmail.com' ? '/adminNurmuhammad' : '/dashboard');
         } catch (err) { toast(errorMessage(err), 'error'); }
       },
     });

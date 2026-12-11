@@ -30,7 +30,7 @@ export const env = {
   twilioSid: process.env.TWILIO_ACCOUNT_SID || '',
   twilioToken: process.env.TWILIO_AUTH_TOKEN || '',
   twilioPhone: process.env.TWILIO_PHONE_NUMBER || '',
-  adminEmail: process.env.ADMIN_EMAIL || 'admin@chemverse.local',
+  adminEmail: process.env.ADMIN_EMAIL || 'nuurtren@gmail.com',
   adminPassword: process.env.ADMIN_PASSWORD || 'Admin@12345',
   codeExpiryMinutes: 15,
 };
