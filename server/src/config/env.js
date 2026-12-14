@@ -1,9 +1,12 @@
 import dotenv from 'dotenv';
 import path from 'node:path';
-import { fileURLToPath } from 'node:url';
+import fs from 'node:fs';
 
-const __dirname = path.dirname(fileURLToPath(import.meta.url));
-dotenv.config({ path: path.resolve(__dirname, '../../.env') });
+// Works both from source (server/src/config) and from a bundled serverless file.
+const envFile = fs.existsSync(path.resolve(process.cwd(), 'server'))
+  ? path.resolve(process.cwd(), 'server/.env')
+  : path.resolve(process.cwd(), '.env');
+dotenv.config({ path: envFile });
 
 const int = (v, d) => (Number.isFinite(Number(v)) ? Number(v) : d);
 

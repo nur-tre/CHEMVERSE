@@ -3,11 +3,9 @@ import net from 'node:net';
 import fs from 'node:fs';
 import path from 'node:path';
 import { spawn } from 'node:child_process';
-import { fileURLToPath } from 'node:url';
 import { env, isProd } from './env.js';
 
-const __dirname = path.dirname(fileURLToPath(import.meta.url));
-const DB_PATH = path.resolve(__dirname, '../../.data/db');
+const DB_PATH = path.resolve(process.cwd(), 'server/.data/db');
 const LOCAL_URI = `mongodb://127.0.0.1:${env.mongoPort}/chemverse`;
 const TEST_URI = `mongodb://127.0.0.1:${env.mongoPort}/chemverse-test`;
 
