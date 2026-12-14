@@ -103490,13 +103490,14 @@ __export(env_exports, {
   env: () => env,
   isProd: () => isProd
 });
-var import_dotenv, import_node_path, import_node_fs, envFile, int, env, isProd;
+var import_dotenv, import_node_path, import_node_fs, candidates, envFile, int, env, isProd;
 var init_env = __esm({
   "server/src/config/env.js"() {
     import_dotenv = __toESM(require_main(), 1);
     import_node_path = __toESM(require("node:path"), 1);
     import_node_fs = __toESM(require("node:fs"), 1);
-    envFile = import_node_fs.default.existsSync(import_node_path.default.resolve(process.cwd(), "server")) ? import_node_path.default.resolve(process.cwd(), "server/.env") : import_node_path.default.resolve(process.cwd(), ".env");
+    candidates = [import_node_path.default.resolve(process.cwd(), ".env"), import_node_path.default.resolve(process.cwd(), "server/.env")];
+    envFile = candidates.find((f) => import_node_fs.default.existsSync(f)) || candidates[0];
     import_dotenv.default.config({ path: envFile });
     int = (v, d) => Number.isFinite(Number(v)) ? Number(v) : d;
     env = {
