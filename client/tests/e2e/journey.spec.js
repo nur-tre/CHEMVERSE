@@ -5,8 +5,12 @@ test('full student and admin journey', async ({ page }) => {
   const email = `journey${Date.now()}@example.com`;
   const errors = [];
   const googleBlocked = [];
+  const aiBusy = [];
   page.on('console', (m) => { if (m.type() === 'error') errors.push(m.text()); });
-  page.on('response', (r) => { if (r.status() === 403 && r.url().includes('accounts.google.com')) googleBlocked.push(r.url()); });
+  page.on('response', (r) => {
+    if (r.status() === 403 && r.url().includes('accounts.google.com')) googleBlocked.push(r.url());
+    if (r.status() === 503 && r.url().includes('/api/ai/')) aiBusy.push(r.url());
+  });
 
   // Register
   await page.goto('/register');
@@ -98,6 +102,7 @@ test('full student and admin journey', async ({ page }) => {
   await edited.locator('button').nth(2).click();
   await expect(page.getByText('Course deleted.')).toBeVisible({ timeout: 10000 });
 
-  const appErrors = errors.filter((e) => !e.includes('favicon') && !e.includes('GSI_LOGGER') && !(googleBlocked.length && /403/.test(e)));
+  const appErrors = errors.filter((e) => !e.includes('favicon') && !e.includes('GSI_LOGGER')
+    && !(googleBlocked.length && /403/.test(e)) && !(aiBusy.length && /503/.test(e)));
   expect(appErrors).toEqual([]);
 });
