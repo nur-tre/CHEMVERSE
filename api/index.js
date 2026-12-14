@@ -120848,7 +120848,7 @@ var init_authController = __esm({
     init_activity();
     cookieOpts = { httpOnly: true, sameSite: "lax", secure: env.nodeEnv === "production", maxAge: 7 * 864e5 };
     isEmail = (v) => v.includes("@");
-    devPayload = (code2) => env.nodeEnv !== "production" ? { devCode: code2 } : {};
+    devPayload = (code2) => env.nodeEnv !== "production" || !env.smtpUser || !env.smtpPass ? { devCode: code2 } : {};
     findUser = (identifier) => User.findOne(isEmail(identifier) ? { email: identifier.toLowerCase() } : { phone: identifier });
     issue = async (user, res) => {
       const access = signAccess(user);

@@ -11,7 +11,9 @@ import { logActivity } from '../services/activity.js';
 
 const cookieOpts = { httpOnly: true, sameSite: 'lax', secure: env.nodeEnv === 'production', maxAge: 7 * 86400000 };
 const isEmail = (v) => v.includes('@');
-const devPayload = (code) => (env.nodeEnv !== 'production' ? { devCode: code } : {});
+// Without SMTP credentials the code cannot be delivered by email, so show it
+// to the registrant on screen instead of silently losing it in production.
+const devPayload = (code) => (env.nodeEnv !== 'production' || !env.smtpUser || !env.smtpPass ? { devCode: code } : {});
 const findUser = (identifier) => User.findOne(isEmail(identifier) ? { email: identifier.toLowerCase() } : { phone: identifier });
 
 const issue = async (user, res) => {
