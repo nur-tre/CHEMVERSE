@@ -25,6 +25,14 @@ Copy `server/.env.example` to `server/.env`:
 
 Landing page with animated 3D molecule, floating particles, animated counters and New Year editorial styling (forest green, gold, ivory). Email + phone registration with verification codes, JWT access/refresh tokens, protected routes, profile. Ten chemistry courses with topics, simple + detailed explanations, formulas, examples and 3D model data. Interactive 3D lab with rotatable atoms/molecules and clickable periodic table. AI tutor with chat and homework image analysis. Quizzes (manual + AI generated), timer, instant feedback, results. XP, levels, streaks, achievements, leaderboard. Protected admin panel for courses, topics, quizzes, users and analytics.
 
+## Deploy backend to Render
+
+`render.yaml` is a Render Blueprint for the Express API.
+
+1. https://dashboard.render.com → **New → Blueprint** → connect `nur-tre/CHEMVERSE`
+2. Fill the `sync: false` env vars: `MONGODB_URI`, `JWT_SECRET`, `GEMINI_API_KEY`, `ADMIN_PASSWORD`
+3. After the service is live, set `VITE_API_URL` on the frontend build to `https://chemverse-api.onrender.com` and redeploy the frontend.
+
 ## Deploy to Vercel
 
 `vercel.json` and `api/index.mjs` are included. Vite client → static site, Express app → serverless function.
