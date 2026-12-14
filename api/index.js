@@ -103510,7 +103510,9 @@ var init_env = __esm({
       jwtExpires: process.env.JWT_EXPIRES || "7d",
       refreshExpires: process.env.JWT_REFRESH_EXPIRES || "30d",
       geminiKey: process.env.GEMINI_API_KEY || "",
-      googleClientId: process.env.GOOGLE_CLIENT_ID || "",
+      // OAuth Client IDs are public by design; keep a fallback so any deployment
+      // works even if the env var was not set.
+      googleClientId: process.env.GOOGLE_CLIENT_ID || process.env.VITE_GOOGLE_CLIENT_ID || "712008020209-fa02a866qlrdv7do9o30ask1bi0vck31.apps.googleusercontent.com",
       geminiModel: process.env.GEMINI_MODEL || "gemini-3.5-flash-lite",
       geminiVisionModel: process.env.GEMINI_VISION_MODEL || "gemini-3.5-flash-lite",
       smtpHost: process.env.SMTP_HOST || "",
